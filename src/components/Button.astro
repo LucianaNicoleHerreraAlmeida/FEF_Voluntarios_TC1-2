@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const {text, dest, kind='primary', action, id}=Astro.props;
+---
+<button type="button" class={'btn btn-'+kind} data-nav={dest} data-action={action} data-id={id}>{text}<Icon name="ArrowRight" size={17}/></button>

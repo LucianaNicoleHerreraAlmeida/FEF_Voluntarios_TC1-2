@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/imagenes/hero-estadio.jpg';
+import team from '../assets/imagenes/equipo-voluntarios.jpg';
+import logistics from '../assets/imagenes/jornada-logistica.jpg';
+import youth from '../assets/imagenes/evento-juvenil.jpg';
+import community from '../assets/imagenes/actividad-comunitaria.jpg';
+import logo from '../assets/logos/logo-fef-referencia.png';
+const { filename, alt, eager=false } = Astro.props;
+const images = { 'imagenes/hero-estadio.jpg':hero, 'imagenes/equipo-voluntarios.jpg':team, 'imagenes/jornada-logistica.jpg':logistics, 'imagenes/evento-juvenil.jpg':youth, 'imagenes/actividad-comunitaria.jpg':community, 'logos/logo-fef-referencia.png':logo };
+const source = images[filename];
+if (!source) throw new Error(`Imagen no encontrada: ${filename}`);
+---
+<Image src={source} alt={alt} loading={eager?'eager':'lazy'} />

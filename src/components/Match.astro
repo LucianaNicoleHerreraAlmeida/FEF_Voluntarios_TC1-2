@@ -1,0 +1,39 @@
+---
+import { opportunities } from '../data/opportunities.js';
+import Photo from './Photo.astro';
+const interests = ['Organizar grandes jornadas', 'Contar historias del fútbol', 'Vivir la emoción de los torneos', 'Transformar vidas con el deporte'];
+const reasons = ['Tu capacidad de organización puede ayudar a que cada jornada funcione mejor.', 'Tu creatividad puede conectar a los aficionados con las historias del fútbol.', 'Tu entusiasmo por las competencias puede contribuir a una mejor experiencia para los asistentes.', 'Tu interés por las personas puede ayudar a construir espacios de convivencia a través del deporte.'];
+---
+<section class="match-section container" aria-labelledby="match-heading">
+  <div class="match-board">
+    <div class="match-copy">
+      <div class="eyebrow light">EXPLORA TU PERFIL DE VOLUNTARIADO</div>
+      <h2 id="match-heading">El fútbol también necesita <span class="gold">tu talento.</span></h2>
+      <p>No tienes que estar en la cancha para formar parte del juego. Selecciona lo que más disfrutas hacer y encuentra una experiencia que encaje con tus intereses.</p>
+      <fieldset class="match-options"><legend>Elige lo que más va contigo</legend>
+      {opportunities.map((op,i)=><label class="match-option"><input type="radio" name="match-interest" value={op.id} checked={i===0}/><span><strong>{interests[i]}</strong><small>{op.category}</small></span></label>)}
+      </fieldset>
+      <button class="match-reset" type="button" data-match-reset>Volver a la primera opción</button>
+    </div>
+    <div class="match-results">
+      <p class="match-live" role="status" aria-live="polite">1 de 4 · Logística</p>
+      {opportunities.map((op,i)=><article class="match-result" data-match-result={op.id} hidden={i!==0}>
+        <div class="match-photo"><Photo filename={`imagenes/${op.image}`} alt={`Experiencia de ${op.category}`}/></div>
+        <div class="match-result-copy"><span class="eyebrow">RECOMENDACIÓN PARA TI · {op.category}</span><h3>{op.title}</h3><p class="match-meta">{op.city} · {op.mode} · {op.time}</p><p>{reasons[i]}</p><p class="match-task"><strong>Una de tus tareas:</strong> {op.tasks[0]}.</p><button class="btn btn-primary" type="button" data-action="detail" data-id={op.id}>Ver detalles de la experiencia →</button></div>
+      </article>)}
+      <p class="match-disclaimer">Recomendación basada en tu selección. Las experiencias son ejemplos académicos, no convocatorias oficiales.</p>
+    </div>
+  </div>
+</section>
+<script>
+  const inputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="match-interest"]'));
+  const areas = ['Logística','Comunicación','Eventos','Comunidad'];
+  function updateMatch(input: HTMLInputElement) {
+    document.querySelectorAll<HTMLElement>('[data-match-result]').forEach(card=>{card.hidden=card.dataset.matchResult!==input.value;});
+    const status=document.querySelector('.match-live');
+    if(status) status.textContent=`${inputs.indexOf(input)+1} de ${inputs.length} · ${areas[inputs.indexOf(input)]}`;
+  }
+  inputs.forEach(input=>input.addEventListener('change',()=>{if(input.checked)updateMatch(input);}));
+  document.querySelector('[data-match-reset]')?.addEventListener('click',()=>{if(inputs[0]){inputs[0].checked=true;updateMatch(inputs[0]);inputs[0].focus();}});
+  const initial=inputs.find(input=>input.checked);if(initial)updateMatch(initial);
+</script>

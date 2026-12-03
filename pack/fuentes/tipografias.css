@@ -1,0 +1,6 @@
+/* FEF Voluntarios | tipografías elegidas en el plan: Oswald + Inter */
+/* Carga desde Google Fonts al conectar la web a Internet. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+:root { --fuente-titulos: 'Oswald', 'Arial Narrow', sans-serif; --fuente-textos: 'Inter', Arial, sans-serif; }
+body, button, input, textarea, select { font-family:var(--fuente-textos); }
+h1,h2,h3,h4,.titulo-deportivo { font-family:var(--fuente-titulos); }

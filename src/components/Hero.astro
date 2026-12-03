@@ -1,0 +1,6 @@
+---
+import Photo from './Photo.astro';
+import Button from './Button.astro';
+
+---
+<section class="hero"><div class="hero-photo"><Photo filename="imagenes/hero-estadio.jpg" alt="Equipo de voluntariado en estadio de fútbol" eager={true}/></div><div class="hero-overlay"/><div class="container hero-content"><div class="hero-kicker"><span class="dash"/> LA OTRA CARA DEL FÚTBOL</div><h1>LA PASIÓN<br/>TAMBIÉN <em>JUEGA</em><br/>FUERA DE LA CANCHA<span class="gold">.</span></h1><p>Detrás de cada partido hay un equipo que hace posible el juego. Descubre cómo aportar tu talento y vivir el fútbol ecuatoriano desde dentro.</p><div class="hero-actions"><Button text="Explorar oportunidades" dest="convocatorias"/><Button text="Conoce el programa" dest="programa" kind="outline-light"/></div><div class="hero-note">PROPUESTA DE PORTAL DE VOLUNTARIADO · ECUADOR</div></div><div class="hero-number hero-crest"><Photo filename="logos/logo-fef-referencia.png" alt="Escudo de la FEF" eager={true}/></div></section>

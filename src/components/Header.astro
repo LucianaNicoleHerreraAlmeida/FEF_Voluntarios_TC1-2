@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+---
+<div class="demo-strip"><Icon name="ShieldCheck" size={14}/> PROYECTO ACADÉMICO · PORTAL CONCEPTUAL · NO ES UN SITIO OFICIAL NI UNA CONVOCATORIA ACTIVA DE LA FEF</div>
+ <header class="header"><div class="head-wrap"><button class="brand" data-nav="inicio" aria-label="Ir al inicio"><Photo filename="logos/logo-fef-referencia.png" alt="Escudo FEF, referencia académica" eager={true}/><span><strong>FEF<span class="gold">.</span> VOLUNTARIOS</strong><small>LA PASIÓN NOS UNE</small></span></button><nav class="nav" id="navigation" aria-label="Navegación principal"><button class="active" data-nav="inicio">Inicio</button><button  data-nav="convocatorias">Convocatorias</button><button  data-nav="programa">El programa</button><button  data-nav="perfil">Mi perfil</button></nav><button class="header-cta" data-nav="convocatorias">Explorar <Icon name="ArrowRight" size={16}/></button><button class="hamburger" aria-label="Abrir menú" aria-expanded="false" data-menu><Icon name="Menu"/></button></div></header>
+

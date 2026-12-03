@@ -1,0 +1,40 @@
+---
+import "../styles.css";
+import BarraFija from "../components/gadgets/BarraFija.astro";
+const sitio = { nombre: "FEF Voluntarios" };
+const { title = "FEF Voluntarios | Inicio", description = "Explora oportunidades de voluntariado y vive el fútbol ecuatoriano desde adentro. Propuesta académica." } = Astro.props;
+const base = Astro.site ?? Astro.url;
+const urlPagina = new URL(Astro.url.pathname, base).href;
+const imagenOG = new URL("/og.jpg", base).href;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <meta name="theme-color" content="#071e4e" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={urlPagina} />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/png" href="/fef-tc1-20261126.png" sizes="96x96" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={sitio.nombre} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={urlPagina} />
+  <meta property="og:image" content={imagenOG} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FEF Voluntarios: la pasión también juega fuera de la cancha" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body><slot /><BarraFija/><script>import "../scripts/gadgets.js";</script></body>
+</html>

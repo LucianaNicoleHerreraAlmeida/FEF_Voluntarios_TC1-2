@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+const {op}=Astro.props;
+---
+<article class="event-card" data-card data-category={op.category} data-city={op.city} data-search={(op.title+' '+op.desc+' '+op.category).toLowerCase()}><button class="event-image" data-action="detail" data-id={op.id} aria-label={'Ver '+op.title}><Photo filename={"imagenes/"+op.image} alt={op.title}/><span class="tag">{op.category}</span></button><div class="event-content"><div class="eyebrow dark">EXPERIENCIA DE DEMOSTRACIÓN</div><h3>{op.title}</h3><p>{op.desc}</p><div class="meta"><span><Icon name="MapPin" size={15}/>{op.city}</span><span><Icon name="Clock3" size={15}/>{op.time}</span></div><button class="text-link" data-action="detail" data-id={op.id}>Ver oportunidad <Icon name="ArrowRight" size={17}/></button></div></article>

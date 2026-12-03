@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import {opportunities} from '../data/opportunities.js';
+import EventCard from './EventCard.astro';
+---
+ <section class="section container"><div class="section-top align-end"><div><div class="eyebrow">ENCUENTRA TU LUGAR</div><h2>OPORTUNIDADES<br/><span>PARA EMPEZAR.</span></h2></div><Button text="Ver todas" dest="convocatorias" kind="outline"/></div><div class="cards-grid">{opportunities.slice(0,3).map(op=><EventCard op={op}/>)}</div><div class="disclaimer-inline"><Icon name="CircleHelp" size={16}/> Estas oportunidades son ejemplos diseñados para el prototipo; no son convocatorias oficiales abiertas.</div></section>

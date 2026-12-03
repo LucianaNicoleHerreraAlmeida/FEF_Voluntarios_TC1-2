@@ -1,0 +1,12 @@
+FEF Voluntarios — Fase 2
+
+plan.pdf: plan Fase 1.
+brief.md: brief definitivo para desarrollo.
+prompts.md: 14 instrucciones secuenciales.
+ANIMACIONES.md: sistema de movimiento mejorado.
+imagenes/: cinco fotos web + originales.
+logos/: escudo referencia.
+fuentes/: CSS Google Fonts (no contiene binarios).
+referencias/: capturas originales.
+
+Proyecto académico, no afiliado con la FEF.

@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+
+---
+<section class="page-banner compact"><div class="container"><div class="eyebrow light">TU CAMINO EN EL FÚTBOL</div><h1>MI PERFIL<span class="gold">.</span></h1><p>Todas tus postulaciones de demostración, en un mismo lugar.</p></div></section><section class="section container"><div class="profile-intro"><div class="profile-avatar"><Icon name="UserRound" size={34}/></div><div><span class="eyebrow">PERFIL DEMOSTRATIVO</span><h2>MI EXPERIENCIA</h2><p>Esta información solo existe en el navegador donde realizaste la prueba.</p></div><div class="profile-count"><strong><span id="profile-count">00</span></strong><span>REGISTROS</span></div></div><div class="result-line"><h2>MIS POSTULACIONES</h2></div><div class="application-list" id="application-list" hidden><div id="application-items"></div><button class="small-danger" data-action="delete">Borrar registros de demostración</button></div><div class="empty" id="profile-empty"><Icon name="Bookmark" size={42}/><h3>AÚN NO TIENES POSTULACIONES</h3><p>Explora las experiencias y completa una postulación de prueba para verla aquí.</p><Button text="Explorar convocatorias" dest="convocatorias"/></div></section>

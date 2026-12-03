@@ -1,0 +1,9 @@
+FUENTES UTILIZADAS EN EL PLAN
+1. Oswald, pesos 500/600/700 (titulares y números)
+   https://fonts.google.com/specimen/Oswald
+   Licencia SIL Open Font License: https://openfontlicense.org/
+2. Inter, pesos 400/500/600/700 (texto, navegación y formularios)
+   https://fonts.google.com/specimen/Inter
+   Licencia SIL Open Font License: https://openfontlicense.org/
+
+La hoja tipografias.css carga estas familias desde Google Fonts al construir el sitio. No se redistribuyen archivos binarios de fuentes en este ZIP.

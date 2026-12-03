@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {opportunities} from "../data/opportunities.js";
+import Header from "../components/Header.astro";
+import Home from "../components/Home.astro";
+import Listings from "../components/Listings.astro";
+import Detail from "../components/Detail.astro";
+import Application from "../components/Application.astro";
+import Profile from "../components/Profile.astro";
+import Program from "../components/Program.astro";
+import Footer from "../components/Footer.astro";
+---
+<Layout><Header/><main class="page-transition" id="main-content"><div data-page="inicio"><Home/></div><div data-page="convocatorias" hidden><Listings/></div><div data-page="detalle" hidden>{opportunities.map(selected=><Detail selected={selected}/>)}</div><div data-page="postulacion" hidden><Application/></div><div data-page="perfil" hidden><Profile/></div><div data-page="programa" hidden><Program/></div></main><Footer/><script>import "../scripts/portal.js";</script></Layout>

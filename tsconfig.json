@@ -1,0 +1,1 @@
+{"extends":"astro/tsconfigs/base","include":[".astro/types.d.ts","**/*"],"exclude":["dist","ABRIR_SIN_NPM","pack"],"compilerOptions":{"checkJs":false,"strict":false}}
