@@ -7,7 +7,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
-    "verificar": "astro check && astro build && node scripts/verificar-tc1.mjs"
+    "verificar": "astro check && astro build && node scripts/verificar-tc1.mjs && node scripts/verificar-seo.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0"

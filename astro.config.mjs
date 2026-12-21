@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
-// SITE_URL debe ser la dirección pública definitiva. Cloudflare proporciona CF_PAGES_URL durante el despliegue.
+// Dominio público definitivo. No usar CF_PAGES_URL (URL temporal del despliegue).
 export default defineConfig({
   output: 'static',
-  site: process.env.SITE_URL || process.env.CF_PAGES_URL || 'https://fef-voluntarios.pages.dev',
+  site: 'https://fef-voluntarios-tc1-2.pages.dev',
 });

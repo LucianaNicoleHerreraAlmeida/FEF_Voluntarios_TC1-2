@@ -2,7 +2,7 @@
 import "../styles.css";
 import BarraFija from "../components/gadgets/BarraFija.astro";
 const sitio = { nombre: "FEF Voluntarios" };
-const { title = "FEF Voluntarios | Inicio", description = "Explora oportunidades de voluntariado y vive el fútbol ecuatoriano desde adentro. Propuesta académica." } = Astro.props;
+const { noindex = false, title = "FEF Voluntarios | Inicio", description = "Explora oportunidades de voluntariado en logística, comunicación, eventos y comunidad, y vive el fútbol ecuatoriano desde adentro. Propuesta académica." } = Astro.props;
 const base = Astro.site ?? Astro.url;
 const urlPagina = new URL(Astro.url.pathname, base).href;
 const imagenOG = new URL("/og.jpg", base).href;
@@ -13,6 +13,8 @@ const imagenOG = new URL("/og.jpg", base).href;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <meta name="theme-color" content="#071e4e" />
+  {noindex && <meta name="robots" content="noindex" />}
+  {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={urlPagina} />

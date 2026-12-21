@@ -125,3 +125,6 @@ Se mantienen las funcionalidades existentes. Se conserva el paquete completo de 
 
 ## Corrección de tarjetas del recomendador
 Se aislaron los estilos de radio de los formularios generales; texto interno, contraste, indicador de selección y diseño adaptable.
+
+## E2 — SEO
+Ver ENTREGA_E2.md: rutas, metadatos, sitemap, robots, 404 y cabeceras; validación de producción pendiente.

@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {opportunities} from "../data/opportunities.js";
+import Header from "./Header.astro";
+import Home from "./Home.astro";
+import Listings from "./Listings.astro";
+import Detail from "./Detail.astro";
+import Application from "./Application.astro";
+import Profile from "./Profile.astro";
+import Program from "./Program.astro";
+import Footer from "./Footer.astro";
+const { page = "inicio", selectedId = 1, title, description } = Astro.props;
+---
+<Layout title={title} description={description}><Header/><main class="page-transition" id="main-content" data-initial-page={page} data-initial-id={selectedId}><div data-page="inicio" hidden={page!=="inicio"}><Home primary={page==="inicio"}/></div><div data-page="convocatorias" hidden={page!=="convocatorias"}><Listings primary={page==="convocatorias"}/></div><div data-page="detalle" hidden={page!=="detalle"}>{opportunities.map(selected=><Detail selected={selected} primary={page==="detalle" && selected.id===selectedId}/>)}</div><div data-page="postulacion" hidden={page!=="postulacion"}><Application primary={page==="postulacion"}/></div><div data-page="perfil" hidden={page!=="perfil"}><Profile primary={page==="perfil"}/></div><div data-page="programa" hidden={page!=="programa"}><Program primary={page==="programa"}/></div></main><Footer/><script>import "../scripts/portal.js";</script></Layout>

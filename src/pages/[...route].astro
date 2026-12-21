@@ -1,0 +1,8 @@
+---
+import Portal from '../components/Portal.astro';
+import { routes } from '../data/seo.js';
+export function getStaticPaths() {
+ return routes.map(({route,...props})=>({params:{route},props}));
+}
+---
+<Portal {...Astro.props}/>
