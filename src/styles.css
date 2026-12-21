@@ -90,3 +90,13 @@
 .nav a{text-decoration:none;cursor:pointer;}
 
 .event-content a.text-link{text-decoration:none;}
+
+/* EF: mejoras de contraste */
+.eyebrow:not(.light), .fg-kicker {
+  color: #765018;
+}
+.eyebrow.dark, .disclaimer-inline, .step-no {
+  color: #42536c;
+}
+.ticker b { color: #0c2655; }
+.fg-story .fg-kicker { color: #e5b75d; }
